@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="3508" viewBox="0 0 2480 3508">
+  <style>
+    .title { font: bold 44px 'Tahoma', Arial, sans-serif; fill: #0f172a }
+    .section { font: 28px 'Tahoma', Arial, sans-serif; fill: #0f172a }
+    .box { fill:#ffffff; stroke:#334155; stroke-width:2; rx:14; }
+    .box-ghost { fill: none; stroke:#334155; stroke-dasharray:6 6; stroke-width:2; rx:10 }
+    .label { font: 20px 'Tahoma', Arial, sans-serif; fill:#0f172a }
+    .sub { font: 18px 'Tahoma', Arial, sans-serif; fill:#475569 }
+    .arrow { stroke:#0f172a; stroke-width:3; fill:none; marker-end:url(#arrowhead) }
+    .note { font: 16px 'Tahoma', Arial, sans-serif; fill:#475569 }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0f172a" />
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <rect x="80" y="40" width="2320" height="120" rx="12" fill="#6366f1" opacity="0.12" />
+  <text x="120" y="110" class="title">مخطط معماري لمشروع E-CO Shop — مخطَّط تفصيلي</text>
+  <text x="120" y="150" class="sub">مخطط مكوّنات، ER، وتدفُّقات الأعمال (جاهز للطباعة بصيغة SVG/PNG)</text>
+
+  <!-- Components Section -->
+  <text x="120" y="220" class="section">1) مكوّنات النظام (Components)</text>
+
+  <!-- Browser box -->
+  <rect x="120" y="260" width="360" height="160" class="box" />
+  <text x="145" y="320" class="label">المستعرض</text>
+  <text x="145" y="350" class="sub">HTML / JS (fetch)</text>
+
+  <!-- Web Server box -->
+  <rect x="520" y="260" width="360" height="160" class="box" />
+  <text x="545" y="320" class="label">خادم الويب (Apache)</text>
+  <text x="545" y="350" class="sub">تشغيل ملفات PHP</text>
+
+  <!-- PHP App box -->
+  <rect x="920" y="240" width="1000" height="220" class="box" />
+  <text x="950" y="300" class="label">تطبيق PHP (مجلد eco/)</text>
+  <text x="950" y="330" class="sub">pages: index.php, products.php, product.php, cart.php, orders.php, profile.php</text>
+  <text x="950" y="355" class="sub">apis: api/auth.php, api/products.php, api/cart.php, api/orders.php, api/user.php</text>
+
+  <!-- DB box -->
+  <rect x="120" y="460" width="360" height="160" class="box" />
+  <text x="145" y="520" class="label">قاعدة البيانات (MySQL)</text>
+  <text x="145" y="550" class="sub">جداول: users, products, categories, orders, order_items, cart, product_images</text>
+
+  <!-- Arrows between components -->
+  <path d="M480 340 L520 340" class="arrow" />
+  <path d="M880 340 L920 340" class="arrow" />
+  <path d="M650 420 L650 460" class="arrow" />
+  <path d="M650 620 L650 620" class="arrow" />
+
+  <!-- ER Diagram Section Title -->
+  <text x="120" y="660" class="section">2) نموذج العلاقات (ER Diagram)</text>
+
+  <!-- Users box -->
+  <rect x="120" y="700" width="520" height="140" class="box" />
+  <text x="145" y="740" class="label">users</text>
+  <text x="145" y="770" class="sub">id PK</text>
+  <text x="145" y="790" class="sub">name, email, password, seller_location, role, created_at</text>
+
+  <!-- Products box -->
+  <rect x="720" y="700" width="560" height="160" class="box" />
+  <text x="745" y="740" class="label">products</text>
+  <text x="745" y="770" class="sub">id PK</text>
+  <text x="745" y="790" class="sub">category_id FK, owner_id FK → users.id, name, price, stock, image</text>
+
+  <!-- Orders box -->
+  <rect x="1320" y="700" width="520" height="160" class="box" />
+  <text x="1345" y="740" class="label">orders</text>
+  <text x="1345" y="770" class="sub">id PK, user_id FK (buyer), total, status, address, phone</text>
+
+  <!-- order_items box -->
+  <rect x="720" y="880" width="1120" height="160" class="box" />
+  <text x="745" y="915" class="label">order_items</text>
+  <text x="745" y="945" class="sub">id PK, order_id FK → orders.id, product_id FK → products.id, seller_id FK → users.id, quantity, price, status, sell_location</text>
+
+  <!-- Relationships arrows -->
+  <path d="M640 780 L720 780" class="arrow" />
+  <text x="660" y="760" class="note">owner_id →</text>
+  <path d="M1100 780 L1320 780" class="arrow" />
+  <text x="1160" y="760" class="note">order_id →</text>
+
+  <!-- Flow Section Title -->
+  <text x="120" y="1080" class="section">3) تدفُّقات أساسية (Checkout, Seller flow)</text>
+
+  <!-- Flow boxes -->
+  <rect x="120" y="1120" width="400" height="120" class="box" />
+  <text x="150" y="1180" class="label">المستخدم (Buyer)</text>
+  <text x="150" y="1205" class="sub">يضيف لِلسلة → Checkout</text>
+
+  <rect x="560" y="1120" width="520" height="120" class="box" />
+  <text x="590" y="1180" class="label">API Checkout</text>
+  <text x="590" y="1205" class="sub">api/orders.php?action=checkout</text>
+
+  <rect x="1120" y="1120" width="400" height="120" class="box" />
+  <text x="1150" y="1180" class="label">DB - orders / order_items</text>
+  <text x="1150" y="1205" class="sub">copy owner_id → seller_id, reduce stock</text>
+
+  <!-- Flow arrows -->
+  <path d="M520 1180 L560 1180" class="arrow" />
+  <path d="M1080 1180 L1120 1180" class="arrow" />
+
+  <!-- Seller flow -->
+  <rect x="120" y="1280" width="400" height="140" class="box" />
+  <text x="150" y="1320" class="label">بائع (Seller)</text>
+  <text x="150" y="1350" class="sub">seller_sales.php</text>
+
+  <rect x="560" y="1280" width="400" height="140" class="box" />
+  <text x="590" y="1330" class="label">تأكيد بند</text>
+  <text x="590" y="1360" class="sub">seller_update_item (sell_location مطلوب عند التأكيد)</text>
+
+  <path d="M520 1350 L560 1350" class="arrow" />
+  <path d="M960 1350 L1120 1350" class="arrow" />
+
+  <!-- Notes / Legend -->
+  <text x="120" y="1480" class="section">ملاحظات واعتبارات</text>
+  <text x="120" y="1520" class="note">• تحقق الصلاحيات: owners/seller_id يجب التحقق منها قبل أي تعديل/حذف.</text>
+  <text x="120" y="1545" class="note">• CSRF: إضافة token لجميع طلبات POST في الواجهات/الـ APIs.</text>
+  <text x="120" y="1570" class="note">• النسخ الاحتياطي قبل تشغيل seed.php (الذي يقوم بتفريغ جداول معينة).</text>
+
+  <!-- Footer / generation info -->
+  <text x="120" y="3400" class="note">Generated: مخطط معماري لمشروع E-CO Shop — قابل للطباعة كـ SVG. لتحويل إلى PNG استخدم Inkscape أو ImageMagick (انظر README في نفس المجلد).</text>
+</svg>
